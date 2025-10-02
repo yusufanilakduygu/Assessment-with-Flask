@@ -9,14 +9,31 @@
         a { text-decoration: none; color: #007bff; }
         a:hover { text-decoration: underline; }
         .back-link { margin-bottom: 20px; display: block; }
-        .form-container { border: 1px solid #ccc; padding: 20px; border-radius: 5px; margin-bottom: 30px; width: 600px; }
+        
+        /* Form ve Buton Stilleri */
+        .form-container { 
+            border: 1px solid #ccc; padding: 20px; border-radius: 5px; 
+            margin-top: 20px; width: 600px;
+        }
         .form-container input[type="text"], .form-container input[type="number"], .form-container select {
             width: 100%; padding: 8px; margin: 5px 0 10px 0; display: inline-block; border: 1px solid #ccc; box-sizing: border-box;
         }
-        .form-container button { background-color: #4CAF50; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; }
+        .action-button {
+            background-color: #007bff; /* Mavi Buton */
+            color: white; padding: 10px 15px; border: none; 
+            border-radius: 4px; cursor: pointer; margin-bottom: 20px;
+        }
+        .form-container button[type="submit"] { 
+            background-color: #4CAF50; /* Yeşil Buton */
+            color: white; padding: 10px 15px; border: none; 
+            border-radius: 4px; cursor: pointer;
+        }
+        
+        /* Tablo Stilleri */
         table { width: 100%; border-collapse: collapse; margin-top: 20px; }
         th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
         th { background-color: #f2f2f2; }
+        
         /* Flash Messages */
         .flash-success { background-color: #d4edda; color: #155724; padding: 10px; border: 1px solid #c3e6cb; border-radius: 4px; margin-bottom: 15px; }
         .flash-error { background-color: #f8d7da; color: #721c24; padding: 10px; border: 1px solid #f5c6cb; border-radius: 4px; margin-bottom: 15px; }
@@ -36,40 +53,8 @@
         {% endif %}
     {% endwith %}
 
-    <h2>Add New Connection</h2>
-    <div class="form-container">
-        <form method="POST">
-            <label for="DB_CON_NAME">Connection Name:</label>
-            <input type="text" id="DB_CON_NAME" name="DB_CON_NAME" required>
-
-            <label for="DB_TYPE">Database Type:</label>
-            <select id="DB_TYPE" name="DB_TYPE" required>
-                <option value="MySQL">MySQL</option>
-                <option value="PostgreSQL">PostgreSQL</option>
-                <option value="SQL Server">SQL Server</option>
-                <option value="Oracle">Oracle</option>
-            </select>
-
-            <label for="DB_SERVER_IP">Server IP/Host:</label>
-            <input type="text" id="DB_SERVER_IP" name="DB_SERVER_IP" required>
-
-            <label for="DB_SERVICE_NAME">DB/Service Name:</label>
-            <input type="text" id="DB_SERVICE_NAME" name="DB_SERVICE_NAME">
-
-            <label for="DB_PORT">Port:</label>
-            <input type="number" id="DB_PORT" name="DB_PORT" required>
-
-            <label for="DB_USERNAME">Username:</label>
-            <input type="text" id="DB_USERNAME" name="DB_USERNAME" required>
-
-            <label for="DB_PASSWORD">Password:</label>
-            <input type="text" id="DB_PASSWORD" name="DB_PASSWORD" required>
-            
-            <button type="submit">Save Connection</button>
-        </form>
-    </div>
-
     <h2>Registered Connections</h2>
+    
     {% if connections %}
     <table>
         <thead>
@@ -103,6 +88,56 @@
     {% else %}
     <p>No database connections registered yet.</p>
     {% endif %}
+
+    <button class="action-button" onclick="toggleForm()">Add New Connection</button>
+
+    <div class="form-container" id="newConnectionForm" style="display: none;">
+        <h2>Add New Connection</h2>
+        <form method="POST">
+            <label for="DB_CON_NAME">Connection Name:</label>
+            <input type="text" id="DB_CON_NAME" name="DB_CON_NAME" required>
+
+            <label for="DB_TYPE">Database Type:</label>
+            <select id="DB_TYPE" name="DB_TYPE" required>
+                <option value="MySQL">MySQL</option>
+                <option value="PostgreSQL">PostgreSQL</option>
+                <option value="SQL Server">SQL Server</option>
+                <option value="Oracle">Oracle</option>
+            </select>
+
+            <label for="DB_SERVER_IP">Server IP/Host:</label>
+            <input type="text" id="DB_SERVER_IP" name="DB_SERVER_IP" required>
+
+            <label for="DB_SERVICE_NAME">DB/Service Name:</label>
+            <input type="text" id="DB_SERVICE_NAME" name="DB_SERVICE_NAME">
+
+            <label for="DB_PORT">Port:</label>
+            <input type="number" id="DB_PORT" name="DB_PORT" required>
+
+            <label for="DB_USERNAME">Username:</label>
+            <input type="text" id="DB_USERNAME" name="DB_USERNAME" required>
+
+            <label for="DB_PASSWORD">Password:</label>
+            <input type="text" id="DB_PASSWORD" name="DB_PASSWORD" required>
+            
+            <button type="submit">Save Connection</button>
+        </form>
+    </div>
+
+    <script>
+        function toggleForm() {
+            var form = document.getElementById('newConnectionForm');
+            var button = document.querySelector('.action-button');
+            
+            if (form.style.display === 'none') {
+                form.style.display = 'block';
+                button.textContent = 'Hide Form';
+            } else {
+                form.style.display = 'none';
+                button.textContent = 'Add New Connection';
+            }
+        }
+    </script>
 
 </body>
 </html>
